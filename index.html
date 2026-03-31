@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LifeGrid</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- dependency -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+  <!-- your CDN -->
+  <script src="./lifegrid.min.js"></script>
+
+  <style>
+    pre { white-space: pre-wrap; }
+  </style>
+</head>
+<body class="bg-[#0B0B0C] text-white min-h-screen">
+
+  <!-- hero with real background -->
+  <section id="hero" class="min-h-screen flex items-center relative">
+    <div class="relative z-10 max-w-6xl mx-auto px-6 w-full">
+      <div class="max-w-3xl">
+        <p class="text-cyan-400 uppercase tracking-[0.3em] text-xs mb-4">Lightweight CDN</p>
+        <h1 class="text-7xl font-bold tracking-tight">LifeGrid</h1>
+        <p class="text-xl text-white/70 mt-6 leading-9">
+          Conway's Game of Life as a drop-in animated background library.
+          Tiny setup, flexible options, and perfect for hero sections.
+        </p>
+
+        <div class="mt-8 flex gap-4">
+          <a href="#usage" class="px-5 py-3 rounded-lg bg-cyan-400 text-black font-semibold">
+            Usage
+          </a>
+          <button onclick="grid.reset()" class="px-5 py-3 rounded-lg border border-white/15">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- usage -->
+  <section id="usage" class="max-w-6xl mx-auto px-6 py-24 space-y-8">
+    <h2 class="text-4xl font-bold">How to use</h2>
+    <p>p5.js is required</p>
+
+    <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+<pre><code>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Yusuf-117/lifegrid/lifegrid.min.js"&gt;&lt;/script&gt;
+
+&lt;script&gt;
+LifeGrid.init({
+  selector: "#hero",
+  width: window.innerWidth,
+  height: window.innerHeight,
+  cellSize: 12,
+  density: 0.15,
+  speed: 10,
+  aliveColor: "#50D8D7",
+  deadColor: "transparent",
+  mouseDraw: true,
+  background: true
+});
+&lt;/script&gt;</code></pre>
+    </div>
+  </section>
+
+  <script>
+    const grid = LifeGrid.init({
+      selector: "#hero",
+      width: window.innerWidth,
+      height: window.innerHeight,
+      cellSize: 10,
+      density: 0.15,
+      speed: 20,
+      aliveColor: "#003E1F",
+      deadColor: "#01110A",
+      mouseDraw: true,
+      background: true
+    });
+  </script>
+</body>
+</html>
